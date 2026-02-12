@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZC_DM_OUTLOG_VER_CON_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZC_DM_OUTLOG_VER_CONType" sap:label="Out-log Verification Report" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_start"/>
+                    <PropertyRef Name="p_end"/>
+                    <PropertyRef Name="equnr"/>
+                </Key>
+                <Property Name="p_start" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:label="Out_Log Start date"/>
+                <Property Name="p_end" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:label="Out_Log End date"/>
+                <Property Name="equnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:display-format="UpperCase" sap:required-in-filter="false" sap:label="Meter no" sap:quickinfo="Equipment Number"/>
+                <Property Name="mblnr" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Material Doc" sap:quickinfo="Number of Material Document"/>
+                <Property Name="erdat" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Trans.Date" sap:quickinfo="Record Creation Date"/>
+                <Property Name="MaterialDocumentHeaderText" Type="Edm.String" MaxLength="25" sap:label="Recepient" sap:quickinfo="Document Header Text"/>
+                <Property Name="days_issue" Type="Edm.Int32" sap:label="Days issue"/>
+                <Property Name="From_loc" Type="Edm.String" MaxLength="10" sap:label="From Loc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="To_Loc" Type="Edm.String" MaxLength="10" sap:label="To Loc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="in_KWH_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KWH Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KVA_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KVA Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KW_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KW Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KVAR_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KVAR Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KVAH_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KVAH Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KVARH_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KVARH Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KWH_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KWH Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KW_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KW Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KVA_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KVA Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KVAR_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KVAR Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KVAH_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KVAH Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="In_KVARH_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Inlog-KVARH Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KWH_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KWH Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KVA_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KVA Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KW_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KW Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KVAR_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KVAR Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KVAH_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KVAH Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KVARH_DEL" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KVARH Del" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KWH_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KWH Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KW_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KW Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KVA_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KVA Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Out_KVAR_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KVAR Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="out_KVAH_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KVAH Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="out_KVARH_REC" Type="Edm.Decimal" Precision="20" Scale="10" sap:label="Outlog-KVARH Rec" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="datum" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date"/>
+                <NavigationProperty Name="Parameters" Relationship="ZC_DM_OUTLOG_VER_CON_CDS.assoc_DD96D7121C869D6628904D22A3B0C561" FromRole="ToRole_assoc_DD96D7121C869D6628904D22A3B0C561" ToRole="FromRole_assoc_DD96D7121C869D6628904D22A3B0C561" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ZC_DM_OUTLOG_VER_CONParameters" sap:semantics="parameters" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_start"/>
+                    <PropertyRef Name="p_end"/>
+                </Key>
+                <Property Name="p_start" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:parameter="mandatory" sap:label="Out_Log Start date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="p_end" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:parameter="mandatory" sap:label="Out_Log End date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Set" Relationship="ZC_DM_OUTLOG_VER_CON_CDS.assoc_DD96D7121C869D6628904D22A3B0C561" FromRole="FromRole_assoc_DD96D7121C869D6628904D22A3B0C561" ToRole="ToRole_assoc_DD96D7121C869D6628904D22A3B0C561"/>
+            </EntityType>
+            <Association Name="assoc_DD96D7121C869D6628904D22A3B0C561" sap:content-version="1">
+                <End Type="ZC_DM_OUTLOG_VER_CON_CDS.ZC_DM_OUTLOG_VER_CONParameters" Multiplicity="1" Role="FromRole_assoc_DD96D7121C869D6628904D22A3B0C561"/>
+                <End Type="ZC_DM_OUTLOG_VER_CON_CDS.ZC_DM_OUTLOG_VER_CONType" Multiplicity="*" Role="ToRole_assoc_DD96D7121C869D6628904D22A3B0C561"/>
+            </Association>
+            <EntityContainer Name="ZC_DM_OUTLOG_VER_CON_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZC_DM_OUTLOG_VER_CONSet" EntityType="ZC_DM_OUTLOG_VER_CON_CDS.ZC_DM_OUTLOG_VER_CONType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ZC_DM_OUTLOG_VER_CON" EntityType="ZC_DM_OUTLOG_VER_CON_CDS.ZC_DM_OUTLOG_VER_CONParameters" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_DD96D7121C869D6628904D22A3B0C561" Association="ZC_DM_OUTLOG_VER_CON_CDS.assoc_DD96D7121C869D6628904D22A3B0C561" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZC_DM_OUTLOG_VER_CON" Role="FromRole_assoc_DD96D7121C869D6628904D22A3B0C561"/>
+                    <End EntitySet="ZC_DM_OUTLOG_VER_CONSet" Role="ToRole_assoc_DD96D7121C869D6628904D22A3B0C561"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="ZC_DM_OUTLOG_VER_CON_CDS.ZC_DM_OUTLOG_VER_CON_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZC_DM_OUTLOG_VER_CON_CDS.ZC_DM_OUTLOG_VER_CON_CDS_Entities/ZC_DM_OUTLOG_VER_CON" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>p_start</PropertyPath>
+                                <PropertyPath>p_end</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="Parameters"/>
+                                    <PropertyValue Property="FilterRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Filterable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>p_start</PropertyPath>
+                                <PropertyPath>p_end</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZC_DM_OUTLOG_VER_CON_CDS.ZC_DM_OUTLOG_VER_CON_CDS_Entities/ZC_DM_OUTLOG_VER_CONSet" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>From_loc</PropertyPath>
+                                <PropertyPath>To_Loc</PropertyPath>
+                                <PropertyPath>in_KWH_DEL</PropertyPath>
+                                <PropertyPath>In_KVA_DEL</PropertyPath>
+                                <PropertyPath>In_KW_DEL</PropertyPath>
+                                <PropertyPath>In_KVAR_DEL</PropertyPath>
+                                <PropertyPath>In_KVAH_DEL</PropertyPath>
+                                <PropertyPath>In_KVARH_DEL</PropertyPath>
+                                <PropertyPath>In_KWH_REC</PropertyPath>
+                                <PropertyPath>In_KW_REC</PropertyPath>
+                                <PropertyPath>In_KVA_REC</PropertyPath>
+                                <PropertyPath>In_KVAR_REC</PropertyPath>
+                                <PropertyPath>In_KVAH_REC</PropertyPath>
+                                <PropertyPath>In_KVARH_REC</PropertyPath>
+                                <PropertyPath>Out_KWH_DEL</PropertyPath>
+                                <PropertyPath>Out_KVA_DEL</PropertyPath>
+                                <PropertyPath>Out_KW_DEL</PropertyPath>
+                                <PropertyPath>Out_KVAR_DEL</PropertyPath>
+                                <PropertyPath>Out_KVAH_DEL</PropertyPath>
+                                <PropertyPath>Out_KVARH_DEL</PropertyPath>
+                                <PropertyPath>Out_KWH_REC</PropertyPath>
+                                <PropertyPath>Out_KW_REC</PropertyPath>
+                                <PropertyPath>Out_KVA_REC</PropertyPath>
+                                <PropertyPath>Out_KVAR_REC</PropertyPath>
+                                <PropertyPath>out_KVAH_REC</PropertyPath>
+                                <PropertyPath>out_KVARH_REC</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>From_loc</PropertyPath>
+                                <PropertyPath>To_Loc</PropertyPath>
+                                <PropertyPath>in_KWH_DEL</PropertyPath>
+                                <PropertyPath>In_KVA_DEL</PropertyPath>
+                                <PropertyPath>In_KW_DEL</PropertyPath>
+                                <PropertyPath>In_KVAR_DEL</PropertyPath>
+                                <PropertyPath>In_KVAH_DEL</PropertyPath>
+                                <PropertyPath>In_KVARH_DEL</PropertyPath>
+                                <PropertyPath>In_KWH_REC</PropertyPath>
+                                <PropertyPath>In_KW_REC</PropertyPath>
+                                <PropertyPath>In_KVA_REC</PropertyPath>
+                                <PropertyPath>In_KVAR_REC</PropertyPath>
+                                <PropertyPath>In_KVAH_REC</PropertyPath>
+                                <PropertyPath>In_KVARH_REC</PropertyPath>
+                                <PropertyPath>Out_KWH_DEL</PropertyPath>
+                                <PropertyPath>Out_KVA_DEL</PropertyPath>
+                                <PropertyPath>Out_KW_DEL</PropertyPath>
+                                <PropertyPath>Out_KVAR_DEL</PropertyPath>
+                                <PropertyPath>Out_KVAH_DEL</PropertyPath>
+                                <PropertyPath>Out_KVARH_DEL</PropertyPath>
+                                <PropertyPath>Out_KWH_REC</PropertyPath>
+                                <PropertyPath>Out_KW_REC</PropertyPath>
+                                <PropertyPath>Out_KVA_REC</PropertyPath>
+                                <PropertyPath>Out_KVAR_REC</PropertyPath>
+                                <PropertyPath>out_KVAH_REC</PropertyPath>
+                                <PropertyPath>out_KVARH_REC</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="http://sapsdvapp.aws.londonhydro.cloud:8000/sap/opu/odata/sap/ZC_DM_OUTLOG_VER_CON_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapsdvapp.aws.londonhydro.cloud:8000/sap/opu/odata/sap/ZC_DM_OUTLOG_VER_CON_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
